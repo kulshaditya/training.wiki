@@ -7,3 +7,6 @@ name='jenkins'
 chmod 777 /var/jenkins_home
 
 [[ $(docker ps -f "name=$name" --format '{{.Names}}') == $name ]] || docker run -d -p 8080:8080 -p 50000:50000 -v /var/jenkins_home:/var/jenkins_home --name jenkins jenkins/jenkins:lts
+
+
+Go to node :- cat /var/jenkins_home/secrets/initialAdminPassword
